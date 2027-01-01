@@ -4,6 +4,7 @@
   const OROLOGI = nomi.map(a => ({ foto: a.dataset.foto, tinta: a.dataset.tinta.match(/\w\w/g).map(v => parseInt(v, 16)) })), N = OROLOGI.length
   // gli ostacoli di ognuno, dal centro del suo quadrante: [x, y, raggio]. C-03 aggiunge un vortice, C-05 non ha ostacoli: è l'orizzonte
   const SASSI = [[[0, 0, 19]], [[-11.5, 0, 12.5], [11.5, 0, 12.5]], [[0, 0, 21]], [[0, -8, 22]], []], VORTICE = 2
+  const FONDO = [187, 185, 177], SCURE = [20, 62, 68], CHIARE = [238, 241, 236]     // l'insieme sta su una pietra chiara con le linee scure (css: body --acqua); avvicinandosi a C-01 tornano i colori dell'acqua
   const morbido = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t) }, mischia = (a, b, k) => a + (b - a) * k
   let W, H, D, t = -1, acceso = false, vista = false, prima = '', linee = [], insieme, vicino, copie = []
   const dito = { x: 0, y: 0, tx: 0, ty: 0, b: 0, tb: 0 }
@@ -59,13 +60,13 @@
   const disegna = ora => {
     const q = inquadra(t), segno = [q.u, q.c, q.passo, W, H].map(v => v.toFixed(4)).join(); if (segno !== prima) { linee = segui(q); prima = segno }
     // l'acqua prende il colore dell'orologio inquadrato
-    const a = Math.max(0, Math.min(N - 1, Math.floor(q.c))), b = Math.min(N - 1, a + 1), k = t < 1 ? 0 : q.c - a, A = OROLOGI[t < 1 ? 0 : a].tinta, B = OROLOGI[t < 1 ? 0 : b].tinta, c = A.map((v, i) => Math.round(mischia(v, B[i], k))).join()
+    const a = Math.max(0, Math.min(N - 1, Math.floor(q.c))), b = Math.min(N - 1, a + 1), k = t < 1 ? 0 : q.c - a, A = OROLOGI[t < 1 ? 0 : a].tinta, B = OROLOGI[t < 1 ? 0 : b].tinta, z = morbido(t), c = A.map((v, i) => Math.round(t < 1 ? mischia(FONDO[i], v, z) : mischia(v, B[i], k))).join(), tratto = SCURE.map((v, i) => Math.round(mischia(v, CHIARE[i], z))).join(), forza = 1.9 - .9 * z
     if (c !== disegna.c) { document.body.style.setProperty('--acqua', `rgb(${c})`); disegna.c = c }
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineWidth = 1
     const B2 = dito.b * dito.b, piega = (x, y) => { if (B2 < 1) return x; const dx = x - dito.x, dy = y - dito.y; return x + dx * B2 / (dx * dx + dy * dy + B2 * .7) }
-    g.strokeStyle = 'rgba(238,241,236,.24)'; g.beginPath()
+    g.strokeStyle = `rgba(${tratto},${.24 * forza})`; g.beginPath()
     for (const { p } of linee) for (let i = 0; i < p.length; i += 2) i ? g.lineTo(piega(p[i], p[i + 1]), p[i + 1]) : g.moveTo(piega(p[i], p[i + 1]), p[i + 1]); g.stroke()
-    if (!quieto.matches) { g.strokeStyle = 'rgba(238,241,236,.1)'; for (const { n, luce, p } of linee) { if (!luce) continue; const tot = p.length / 2, m = Math.floor((ora * .009 * (1 + n % 3 * .25) + n * 7) % (tot + 50)) - 25; for (let e = 0; e < 5; e++) { g.beginPath(); const da = Math.max(0, m - 22 + e * 5), al = Math.min(tot - 1, m + 22 - e * 5); for (let i = da; i <= al; i++) { const x = piega(p[i * 2], p[i * 2 + 1]), y = p[i * 2 + 1]; i === da ? g.moveTo(x, y) : g.lineTo(x, y) } g.stroke() } } }
+    if (!quieto.matches) { g.strokeStyle = `rgba(${tratto},${.1 * forza})`; for (const { n, luce, p } of linee) { if (!luce) continue; const tot = p.length / 2, m = Math.floor((ora * .009 * (1 + n % 3 * .25) + n * 7) % (tot + 50)) - 25; for (let e = 0; e < 5; e++) { g.beginPath(); const da = Math.max(0, m - 22 + e * 5), al = Math.min(tot - 1, m + 22 - e * 5); for (let i = da; i <= al; i++) { const x = piega(p[i * 2], p[i * 2 + 1]), y = p[i * 2 + 1]; i === da ? g.moveTo(x, y) : g.lineTo(x, y) } g.stroke() } } }
     if (q.oriz > 0) { const y = Math.round(q.y); g.globalAlpha = q.oriz; g.fillStyle = `rgb(${c})`; g.fillRect(0, y, W, H); g.fillStyle = 'rgba(238,241,236,.1)'; g.fillRect(0, y, W, H); g.fillStyle = 'rgba(238,241,236,.5)'; g.fillRect(0, y, W, 1); g.globalAlpha = 1 }
     g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'high'; let nasce = false
     copie.forEach((o, i) => {
