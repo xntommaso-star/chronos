@@ -1,0 +1,59 @@
+@font-face{font-family:"Gilda Display";src:url(../font/gilda.ttf) format("truetype");font-display:swap}
+/* CHRONOS: acqua (verde petrolio) e pietra (grigio chiaro). Jost ovunque; Gilda Display per i titoli della homepage. */
+@font-face{font-family:Jost;src:url(../font/jost.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--acqua:#17454b;--fondale:#0f3237;--pietra:#e4e4e1;--ink:#1b1d1f;--grigio:#53585a;--chiaro:#eef1ec;--velo:#b9cbca;--linea:#c4c5c2;--bordo:max(5vw,20px);--testa:63px}
+*{box-sizing:border-box;margin:0;min-width:0}
+h2[id]{scroll-margin-top:40px}html{scroll-padding-top:var(--testa);-webkit-text-size-adjust:100%}
+body{background:var(--acqua);color:var(--chiaro);font:400 15.5px/1.55 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+img,svg,canvas,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:400;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(32px,2.62vw,39.64px)}h2{font-size:clamp(27px,2.22vw,32.91px)}h3{font-size:18.5px;line-height:1.25;letter-spacing:0}
+p{text-wrap:pretty;max-width:62ch}p+p{margin-top:.8em}a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.salta{position:absolute;left:-879px;z-index:9;background:var(--chiaro);color:var(--ink);padding:10.5px 16px}.salta:focus{left:7px;top:7px}
+/* la testata: una barra nera, piena e staccata dalla pagina, uguale ovunque */
+.testa{position:fixed;inset:0 0 auto;z-index:5;height:var(--testa);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--bordo);--velo:#cdd0cd;background:#0b0e0f;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+#correnti{transition:opacity .18s}
+.testa .nome{display:grid;align-items:center;min-height:44px}.testa .nome svg{width:116px;height:auto}
+.testa nav{display:flex;gap:clamp(18px,1.8vw,29.92px);margin-left:auto}.testa nav a{display:grid;align-items:center;min-height:44px;text-decoration:none;color:var(--velo);transition:color .2s}.testa nav a:hover,.testa nav a[aria-current]{color:#fff}.testa nav a[aria-current]{text-decoration:underline;text-underline-offset:.5em}
+.apri{width:44px;height:44px;margin:0 -10px 0 clamp(8px,1.05vw,16.46px);padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.apri i{width:24px;height:8px;border-block:1px solid var(--velo);transition:border-color .2s}.apri:hover i{border-color:#fff}
+/* ---------- il menu: un pannello di lato, con le sezioni a sinistra e i riquadri di quella scelta a destra ----------
+   Si muovono solo trasformazioni e opacità. .aperto lo mette e lo toglie testa.js; --barra è la larghezza della barra di scorrimento che sparisce: così la pagina sotto non si sposta */
+body{padding-right:var(--barra,0px)}.testa{right:var(--barra,0px)}
+.menu{--curva:cubic-bezier(.22,1,.36,1);position:fixed;inset:0;z-index:6;overflow:hidden;color:#1b1d1f}.menu[hidden]{display:none}.menu:not(.aperto){pointer-events:none}.menu a{text-decoration:none}
+.velo{position:absolute;inset:0;background:rgba(6,14,16,.62);opacity:0;transition:opacity .4s ease}.aperto .velo{opacity:1}
+.menu nav{--elenco:41%;position:absolute;inset:0 0 0 auto;width:min(1140px,100% - 48px);background:linear-gradient(90deg,#fff var(--elenco),#eeeeec 0);overflow:hidden;outline:0;display:flex;flex-direction:column;padding:62px 0 40px;transform:translateX(100%);transition:transform .45s cubic-bezier(.5,0,.2,1);will-change:transform}.aperto nav{transform:none;transition:transform .65s var(--curva)}
+.sezioni,.piccole,.menu .nome{width:var(--elenco);padding-inline:clamp(32px,3.87vw,63.36px) 20px}
+.gruppo>a{display:flex;align-items:center;width:100%;min-height:46px;padding:0;border:0;background:none;color:inherit;font:500 19px/1.2 Jost,sans-serif;text-align:left;cursor:pointer;transition:color .2s}.gruppo>a:hover,.scelto>a{color:#1d6b74}
+.riquadri{position:absolute;inset:0 0 0 var(--elenco);padding:62px 30px 30px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min(232px,(100vh - 108px)/3);gap:8px;align-content:start;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}.scelto .riquadri{opacity:1;visibility:visible;transition:opacity .35s ease}
+.riquadri a{position:relative;overflow:hidden;border-radius:6px;background:var(--c,#0b0e0f)}.riquadri img{width:100%;height:100%;object-fit:cover}.intero img{object-position:50% calc(50% - 19px)}
+.riquadri span{position:absolute;inset:auto 6px 6px;padding:9px 10px;border-radius:4px;background:#fff;color:#1b1d1f;font:500 14.5px/1.2 Jost,sans-serif;text-align:center;transition:background-color .2s,color .2s}.riquadri a:hover span,.riquadri a:focus-visible span{background:#17454b;color:#fff}.riquadri a[aria-current] span{text-decoration:underline;text-underline-offset:.3em}.riquadri a:focus-visible{outline:2px solid #17454b;outline-offset:2px}
+.piccole{display:grid;justify-items:start;margin-top:clamp(18px,3.52vh,35.2px)}.piccole a{padding:6px 0;font-size:15px;color:#3f4547;transition:color .2s}.piccole a:hover,.piccole a[aria-current]{color:#1d6b74}.piccole a:nth-child(3){margin-top:16px}
+.menu .nome{margin-top:auto}.menu .nome svg{width:124px;height:auto}.menu .nome path{fill:#17454b}
+.menu .chiudi{position:absolute;z-index:2;right:20px;top:9px;width:44px;height:44px;border:0;background:none;color:#1b1d1f;cursor:pointer}.chiudi:before,.chiudi:after{content:"";position:absolute;left:11px;top:21px;width:22px;height:1.5px;background:currentColor;transform:rotate(45deg)}.chiudi:after{transform:rotate(-45deg)}.chiudi:hover{color:#1d6b74}
+/* sul telefono e sul tablet stretto: una barra ferma con il nome e la croce, poi un elenco di link. Solo Watches si apre, e mostra i cinque orologi in righe */
+.tutti{display:none}
+@media(max-width:899px){.menu nav{--elenco:100%;width:100%;background:#fff;overflow-y:auto;overscroll-behavior:contain;padding:0 0 28px}.sezioni,.piccole,.menu .nome{padding-inline:var(--bordo)}
+.menu .nome{order:-1;position:sticky;top:0;z-index:1;flex:none;display:flex;align-items:center;height:var(--testa);margin:0;background:#fff;border-bottom:1px solid #dfe0dd}.menu .nome svg{width:104px}.menu .chiudi{top:calc((var(--testa) - 44px)/2);right:calc(var(--bordo) - 11px)}
+.sezioni{padding-top:10px}.gruppo:first-child{display:none}.gruppo{border-bottom:1px solid #dfe0dd}.gruppo>a{position:relative;min-height:60px;font-size:21px}.scelto>a,.gruppo>a:hover{color:inherit}.gruppo>a[aria-current]{color:#1d6b74}.gruppo>a:focus-visible{outline-offset:-2px}
+.apribile>a:after{content:"";position:absolute;right:5px;top:23px;width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s}.apribile.scelto>a:after{transform:translateY(5px) rotate(225deg)}
+.riquadri,.scelto .riquadri{position:static;display:block;padding:0 0 14px}.gruppo:not(.scelto) .riquadri{display:none}.riquadri a{display:flex;align-items:center;gap:16px;min-height:64px;border-radius:0;background:none}.riquadri img{flex:none;width:52px;height:52px;border-radius:6px;background:var(--c)}.intero img{object-position:50%;object-fit:contain;padding:3px 0}.riquadri span,.riquadri a:hover span{position:static;padding:0;background:none;color:#1b1d1f;font-size:16px;text-align:left}.riquadri a:not(.intero):not(.tutti){display:none}.riquadri .tutti{min-height:48px}.tutti span{text-decoration:underline;text-underline-offset:.3em}
+.piccole{margin-top:20px}.piccole a{padding:9px 0}.piccole a:first-child{display:none}.piccole a:nth-child(3){margin-top:0}}
+.tasto{display:inline-grid;place-items:center;min-height:44px;padding:0 23px;background:var(--chiaro);color:var(--fondale);text-decoration:none;border:0;border-radius:21px;font:500 15px/1 Jost,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}.tasto:hover{background:#fff;color:#000}
+.tasto.vuoto{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.tasto.vuoto:hover{background:rgba(255,255,255,.12);color:#fff}
+.tasti{display:flex;flex-wrap:wrap;gap:10.5px;margin-top:25px}
+.pietra{background:var(--pietra);color:var(--ink)}.pietra .tasto{background:var(--acqua);color:#fff}.pietra .tasto:hover{background:var(--fondale)}
+.fascia{padding:clamp(63px,6.05vw,92px) var(--bordo)}.dentro{max-width:890px;margin-inline:auto}
+@media(max-width:760px){:root{--testa:60px}.testa .nome svg{width:104px}.testa nav{display:none}.apri{margin-left:auto}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}}
+/* ---------- gli orologi, ognuno sul proprio colore e tutti nella stessa scala ---------- */
+.orologi{display:grid;grid-template-columns:repeat(var(--n),1fr);height:min(59.84vh,34.41vw,583.44px);--u:min(0.3vw,0.71vh)}
+.orologi a{position:relative;overflow:hidden;text-decoration:none;color:#fff;background:var(--c);transition:background-color .3s}.orologi a:hover,.orologi a:focus-visible{background:var(--d)}.orologi a:focus-visible{outline-offset:-7px}.orologi a.scuro{color:var(--ink)}
+.orologi img{position:absolute;left:50%;top:43%;height:calc(var(--mm)*var(--u));width:auto;max-width:none;transform:translate(-50%,-50%)}
+.orologi span{position:absolute;left:0;right:0;bottom:0;background:inherit;padding:16px 19.5px 21px;min-height:124px}.orologi b{font-weight:500;display:block;font-size:17.5px}
+.orologi.quattro{height:min(46.38vh,28.42vw,418.88px);--u:min(0.33vw,0.58vh)}.orologi.quattro span{min-height:0}
+@media(max-width:899px){.orologi,.orologi.quattro{grid-template-columns:1fr 1fr;height:auto;--u:.86vw}.orologi a{height:100vw}.orologi a:first-child:nth-last-child(odd){grid-column:span 2;height:104vw}.orologi span,.orologi.quattro span{min-height:104px;padding:12px 14px 16px;font-size:15px}}
+/* computer: proporzioni più raccolte. Sul telefono restano le misure di sopra */
+@media(min-width:900px){:root{--bordo:6vw;--testa:52px}body{font-size:14px}h3{font-size:15.5px}.testa nav{font-size:13.5px}.testa .nome svg{width:92px}.tasto{min-height:37px;padding:0 18px;font-size:13.5px}.orologi b{font-size:15px}.menu nav{width:min(1000px,100% - 48px);padding-top:58px}.gruppo>a{min-height:41px;font-size:17px}.riquadri{padding-top:58px;grid-auto-rows:min(204px,(100vh - 104px)/3)}.riquadri span{font-size:13.5px;padding:8px}.intero img{object-position:50% calc(50% - 17px)}.piccole a{font-size:14px;padding:5px 0}.menu .nome svg{width:108px}.menu .chiudi{top:7px}}
+/* schermi bassi: l'elenco resta tutto visibile */
+@media(min-width:900px) and (max-height:640px){.gruppo>a{min-height:38px}.piccole{margin-top:10px}.piccole a{padding:3px 0}.menu nav{padding-bottom:20px}}

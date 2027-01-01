@@ -1,0 +1,18 @@
+/* pagina di un modello: il colore di fondo arriva dal <body> (--acqua, --fondale) */
+.apertura{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.vetrina{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.vetrina.preso{cursor:grabbing}.vetrina.senza3d{cursor:auto}.senza3d .gira{display:none}
+.vetrina .foto{position:absolute;max-width:none;opacity:0;transition:opacity .16s}.vetrina .foto.su{opacity:1}
+#libera{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .3s .16s}.vetrina.libero #libera{opacity:1;transition:opacity .22s}.vetrina.libero .foto{opacity:0;transition:opacity .12s .22s}/* il primo istante del 3D è la foto stessa: nessuna dissolvenza */.vetrina.unito #libera,.vetrina.unito.libero #libera,.vetrina.unito.libero .foto,.vetrina.unito.posato .foto{transition:none}/* al ritorno la foto è già sotto, intera, e il 3D le sfuma sopra */.vetrina.unito.posato:not(.libero) #libera{transition:opacity .45s}
+.gira.mouse{position:absolute;right:var(--bordo);bottom:42px;font-size:14px;color:var(--velo);pointer-events:none}.gira.dito{display:none}@media(max-width:1250px){.gira.mouse{width:19ch;text-align:right;bottom:32px}}
+#torna{position:absolute;left:var(--bordo);bottom:28px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,background-color .2s,color .2s}.libero:not(.rientra) #torna{opacity:1;visibility:visible}
+.presenta{position:absolute;left:var(--bordo);top:50%;transform:translateY(-50%);width:min(21.69vw,306.68px);pointer-events:none}.presenta .guida{font-size:clamp(19px,1.2vw,19px);line-height:1.3;margin-top:15px;color:#fff;max-width:24ch}.sotto p,.presenta p.gira{margin-top:14px}.presenta .tasto{pointer-events:auto}.giorno .presenta .tasto{background:var(--fondale);color:#fff}.giorno .presenta .tasto:hover{background:#000}.presenta p{color:var(--velo);max-width:40ch}
+.vicino .grande{height:min(61.34vh,41.89vw)}
+.dietro{background:var(--acqua);aspect-ratio:2600/1900;overflow:hidden;position:relative}.coppia .dietro img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:150%;max-width:none}
+.coppia.girata>:first-child{order:2}
+.fondale .didascalia h2{color:inherit}
+/* C-05: campo chiaro, testo scuro */
+.giorno{--velo:#34454e}.giorno .presenta,.giorno .presenta .guida{color:var(--ink)}
+@media(min-width:900px){.giorno .presenta{top:0;height:52.5%;transform:none;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px}.giorno .sotto{position:absolute;top:100%;padding-top:10px}}
+@media(max-width:899px){.apertura{height:auto;min-height:0;overflow:visible}.vetrina{position:relative;inset:auto;height:62svh;min-height:400px;overflow:hidden}.presenta{position:static;transform:none;width:auto;padding:24px var(--bordo) 40px;background:var(--acqua)}.presenta .guida{max-width:none}#torna{left:50%;transform:translateX(-50%);bottom:14px;white-space:nowrap}.vicino .grande{height:78vw}.coppia.girata>:first-child{order:0}}
+@media(hover:none),(max-width:899px){.gira.mouse{display:none}.gira.dito{display:block;font-size:15px}}
+

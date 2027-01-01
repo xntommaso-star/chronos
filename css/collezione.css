@@ -1,0 +1,6 @@
+.apre.vuota{min-height:100svh;padding:calc(var(--testa) + 21px) var(--bordo) 42px;display:grid;align-items:center}.vuota .dentro{width:100%}.vuota p{margin-top:17.5px;color:#dbe5e2}
+.vuota{min-height:70svh}
+.confronto h2{margin-bottom:clamp(25px,2.54vw,35.9px)}.scorre{overflow-x:auto}.confronto table{border-collapse:collapse;width:100%;min-width:860px}.confronto th,.confronto td{text-align:left;font-weight:400;vertical-align:top;padding:14px 21px 14px 0;border-top:1px solid var(--linea)}.confronto thead th{border:0;color:var(--grigio);padding-block:0 9px}.confronto tbody th{font-weight:500;white-space:nowrap}.confronto tbody th a{text-decoration:none;transition:color .2s}.confronto tbody th a:hover{color:#2c6b73}
+.confronto .nota{font-size:14px;color:var(--grigio);margin-top:21px}
+@media(max-width:899px){.titolo .dentro{grid-template-columns:1fr}}
+@media(max-width:700px){.confronto table,.confronto tbody,.confronto tr,.confronto td,.confronto tbody th{display:block;min-width:0}.confronto thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.confronto tr{border-top:1px solid var(--linea);padding:14px 0}.confronto td,.confronto tbody th{border:0;padding:2px 0}.confronto tbody th{font-size:18.5px}.confronto td{display:grid;grid-template-columns:96px 1fr}.confronto td:before{content:attr(data-c);color:var(--grigio)}}

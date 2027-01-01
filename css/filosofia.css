@@ -1,0 +1,25 @@
+/* Our Philosophy. Si appoggia a homepage.css: stessa tavolozza, stessi caratteri. */
+/* ---------- apertura: il giardino di sabbia, disegnato da filosofia.js ---------- */
+.corrente{position:relative;overflow:hidden;background:var(--pietra);color:#1b1d1f;height:100vh;height:100svh;min-height:520px}#linee{position:absolute;inset:0;width:100%;height:100%}
+/* senza JavaScript o WebGL: la stessa scena, in fotografia */
+html:not(.js) .corrente,.corrente.ferma{background:var(--pietra) url(../images/giardino-largo.webp) 70% 50%/cover}.ferma #linee{display:none}
+.detto{position:absolute;left:var(--bordo);top:52%;transform:translateY(-50%);width:min(27.28vw,457.6px)}.detto h1{font-size:clamp(38px,min(3.44vw,6.73vh),65.82px);line-height:1.04;letter-spacing:-.01em}.detto p{margin-top:26px;color:#3f4446;max-width:36ch}
+/* ---------- una formula, tre misure ---------- */
+.scale,.cinque{background:#070a0b;padding-top:clamp(80px,7.48vw,127.16px)}.regola{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 4.49vw;align-items:start;padding-inline:var(--bordo)}.regola h2{font-size:clamp(36px,3.44vw,65.82px);line-height:1.04;color:#f1f1ee}.regola p{color:#c3c7c5;max-width:44ch}.regola .formula{font:400 clamp(21px,1.54vw,28.16px)/1.25 var(--serif);color:#f1f1ee;margin-bottom:20px;max-width:none}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw;padding-inline:var(--bordo);margin-top:clamp(44px,4.05vw,73.92px)}.tre img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}.tre h3{font-size:clamp(23px,1.42vw,26.93px);margin-top:20px;color:#f1f1ee}.tre p{margin-top:8px;color:#b5bab9;max-width:34ch}
+/* ---------- dalla corrente all'orologio ---------- */
+.saggio{background:#070a0b;padding:clamp(80px,8.23vw,142.12px) 0 clamp(80px,8.98vw,157.08px)}.saggio figure,.scale figure{margin:0}
+.saggio .ampia{margin-left:8.98vw}.ampia .taglio{height:min(59.84vh,34.41vw)}.ampia :is(img,video){width:100%;height:112%;object-fit:cover}.ampia figcaption{margin:22px var(--bordo) 0 0;color:#b5bab9;font-size:17px;max-width:34ch}
+.coppia{display:grid;grid-template-columns:32.5vw minmax(0,25vw);gap:6.73vw;align-items:end;margin-top:clamp(80px,8.23vw,142.12px)}.alta img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%;display:block}.coppia .testo{padding-bottom:5.24vw}.coppia h3{font-size:clamp(31px,2.46vw,46.38px);line-height:1.1}.coppia .testo p{margin-top:24px;color:#b5bab9;font-size:clamp(16px,0.9vw,16px);max-width:36ch}
+.motto{font-size:clamp(33px,3.44vw,65.82px);line-height:1.12;max-width:none;width:min(55.35vw,17em);margin:clamp(90px,9.72vw,172.04px) var(--bordo) 0 auto;color:#f1f1ee}
+.saggio :is(img,video),.tre img{mix-blend-mode:lighten}.saggio .ampia{margin-left:19.36vw}.ampia figcaption{font-size:15px}
+/* ---------- cinque situazioni ---------- */
+.cinque{background:var(--pietra)}.cinque .regola{align-items:end}.cinque .regola h2{color:#1b1d1f}.cinque .regola p{color:#3f4446}.cinque .orologi{margin-top:clamp(40px,3.74vw,66.88px)}
+.detto p,.regola p:not(.formula),.coppia .testo p{font-size:clamp(14.5px,0.88vw,14.96px)}
+@media(max-width:899px){
+.detto{top:calc(var(--testa) + 24px);transform:none;width:auto;right:var(--bordo)}.detto h1{font-size:clamp(34px,min(10vw,6.4svh),64px)}.detto p{margin-top:14px}.detto p,.regola p:not(.formula),.coppia .testo p,.ampia figcaption{font-size:16px}
+.regola{grid-template-columns:1fr}.tre{grid-template-columns:1fr;gap:44px;padding-inline:0}.tre img{aspect-ratio:26/19}.tre figcaption{padding-inline:var(--bordo)}
+.saggio .ampia{margin-left:var(--bordo)}.ampia .taglio{height:74vw}.coppia{grid-template-columns:1fr;gap:34px}.alta{margin-right:16vw}.coppia .testo{padding:0 var(--bordo) 0 16vw}.motto{width:auto;margin-left:var(--bordo)}}
+@media(max-width:899px) and (min-aspect-ratio:13/10){.corrente{min-height:0}.detto{top:56%;transform:translateY(-50%);right:auto;width:36vw}.detto h1{font-size:clamp(26px,9vh,38px)}.detto p{font-size:15px}}
+@media(max-width:899px) and (max-aspect-ratio:13/10){html:not(.js) .corrente,.corrente.ferma{background-image:url(../images/giardino-alto.webp);background-position:50% 100%}}
+@media(min-width:900px){.tre{padding-inline:10.5vw}.saggio .ampia{margin-left:27vw}.coppia{margin-left:6vw}.detto{width:min(28vw,470px)}}

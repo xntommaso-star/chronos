@@ -1,0 +1,31 @@
+/* ---------- la corrente con i cinque orologi ---------- */
+.fiume{position:relative;height:575vh;height:575svh}.fermo-qui{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#fiume{position:absolute;inset:0;width:100%;height:100%}
+.tappa{position:absolute;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.tappa.su{opacity:1;visibility:visible}
+.tappa.apre{left:var(--bordo);right:var(--bordo);top:calc(var(--testa) + clamp(16px,4vh,42px));bottom:20px;display:flex;flex-direction:column;justify-content:space-between}
+.apre h1{font-size:clamp(40px,min(3.89vw,7.85vh),83.78px);line-height:1;letter-spacing:-.02em}.apre p{color:#e2eae7;max-width:none}@media(min-width:900px){.apre h1{white-space:nowrap}.tappa.uno.orizzonte{top:53%;transform:none}.orizzonte h2{position:absolute;bottom:100%;padding-bottom:20px;white-space:nowrap}.uno.orizzonte .guida{margin-top:22px}.lago canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}}
+.tappa.uno{left:var(--bordo);top:52%;transform:translateY(-50%);width:min(23.19vw,351.56px)}
+.uno h2{font-size:clamp(34px,min(3.06vw,5.68vh),55.35px);line-height:1}.uno .guida{font-size:clamp(18px,1.12vw,18px);line-height:1.35;margin-top:18px;max-width:25ch;color:#fff}.uno .dato{color:#d5e0dd;margin-top:12px}
+.nomi a{position:absolute;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;text-align:center;text-decoration:none;color:#d5e0dd;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,color .2s}.insieme .nomi a{opacity:1;visibility:visible}.nomi a:hover,.nomi a:focus-visible{color:#fff}.nomi span{line-height:1.3;padding-bottom:6px}.nomi b{display:block;font-weight:500;color:#fff;font-size:17px}
+.scendi{position:absolute;right:var(--bordo);bottom:22px;font-size:14px;color:#d5e0dd;opacity:0;transition:opacity .3s;pointer-events:none}.insieme .scendi{opacity:1}
+/* ---------- il sasso ---------- */
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);min-height:min(92vh,860px)}
+.idea .detto{align-self:center;padding:clamp(56px,5.24vw,82.28px) clamp(24px,2.99vw,53.86px) clamp(56px,5.24vw,82.28px) var(--bordo)}.idea p{margin-top:18px;color:var(--grigio);max-width:44ch}.idea .formula{font-size:clamp(20px,1.27vw,20.2px);color:var(--ink);margin-top:28px;white-space:nowrap}.idea .formula i{font-style:normal;color:var(--acqua-ferma)}
+.lago{position:relative}#sasso{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#sasso.preso{cursor:grabbing}.col-dito{display:none}@media(hover:none){.col-mouse{display:none}.col-dito{display:block}}
+.idea{--acqua-ferma:#17454b}
+/* ---------- da vicino ---------- */
+.dettagli{background:#0c0e0f;padding:clamp(56px,5.24vw,82.28px) var(--bordo)}.dettagli .testo{display:grid;grid-template-columns:1fr 1fr;gap:16px 4.04vw;align-items:end;margin-bottom:clamp(30px,2.99vw,44.88px)}.dettagli .testo p{color:#b7bdbd}
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,2.24vw,35.9px) clamp(12px,0.97vw,16.46px)}.mosaico a{text-decoration:none;color:#b7bdbd;transition:color .2s}.mosaico a:hover{color:#fff}.mosaico a:nth-child(1){grid-column:span 7}.mosaico a:nth-child(2){grid-column:span 5}.mosaico a:nth-child(n+3){grid-column:span 4}
+.mosaico img{width:100%;height:clamp(300px,24.68vw,478.72px);object-fit:cover}.mosaico a:nth-child(n+3) img{height:clamp(240px,16.46vw,321.64px)}.mosaico span{display:block;margin-top:13px}.mosaico b{display:block;font-weight:500;color:#fff;font-size:17px}
+/* ---------- configuratore ---------- */
+.scegli{background:var(--fondale)}.scegli .intro p{color:#c6d3d0}.scegli .tasti{margin-top:22px}.scegli .orologi{height:min(47.87vh,24.68vw,478.72px);--u:min(0.26vw,0.51vh)}.scegli .orologi span{min-height:0}
+.scegli .testo{display:grid;grid-template-columns:1fr 1fr;gap:16px 4.04vw;align-items:end}.scegli .fascia{padding-bottom:clamp(35px,3.36vw,47.12px)}
+@media(max-width:899px){
+.tappa.apre{justify-content:flex-start;gap:12px}.apre h1{font-size:clamp(38px,11.4vw,64px)}.apre p{max-width:34ch}.nomi a:not(:nth-child(3)) span{display:none}.scendi{display:none}
+.tappa.uno{left:0;right:0;width:auto;top:auto;bottom:0;transform:none;min-height:43svh;padding:14px var(--bordo) 26px}.uno h2{font-size:clamp(32px,9vw,46px)}.uno .guida{margin-top:10px;max-width:30ch}.uno .dato{margin-top:8px}.uno .tasti{margin-top:16px}
+.idea,.dettagli .testo,.scegli .testo{grid-template-columns:1fr}.idea .detto{padding:56px var(--bordo) 24px}.lago{height:min(110vw,64svh)}
+.mosaico a:nth-child(n){grid-column:span 12}.mosaico a:nth-child(n) img{height:74vw}.scegli .orologi{height:auto;--u:.86vw}}
+@media(max-height:640px) and (min-width:900px){.apre p{display:none}}
+@media(max-height:640px) and (max-width:899px){.apre p{display:none}}
+@media(min-width:900px){.nomi b,.mosaico b{font-size:15.5px}.dettagli{padding-inline:max(6vw,(100% - 1500px)/2)}.idea{min-height:min(78vh,730px)}}
+@media(min-width:900px){.nomi b,.mosaico b{font-size:15px}.dettagli{padding-inline:max(6vw,(100% - 1320px)/2)}.idea{min-height:min(69vh,640px)}}
