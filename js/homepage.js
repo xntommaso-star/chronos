@@ -14,11 +14,13 @@
       void main(){vec2 q=taglio.xy+u*taglio.zw;float giu=q.y-luogo.w;if(giu<=.004){o=vec4(0.);return;}
         // dal punto della foto al punto sul piano dell'acqua, visto in prospettiva
         vec2 p=vec2((q.x-luogo.x)*luogo.z,2.1)/giu,c=p-vec2(0.,2.1/(luogo.y-luogo.w));float r=length(c),a=r*17.,fitto=1.-smoothstep(.6,1.8,fwidth(a));
-        vec2 m=c/max(r,.05)*(cos(a-t*2.1)+.45*cos(a*.53-t*1.3+1.))*fitto*exp(-r*.42)*smoothstep(0.,.25,r)*1.25;       // cerchi che si allargano da dove l'orologio tocca l'acqua
+        vec2 m=c/max(r,.05)*(cos(a-t*2.1)+.45*cos(a*.53-t*1.3+1.))*fitto*exp(-r*.3)*smoothstep(0.,.25,r)*1.25;       // cerchi che si allargano da dove l'orologio tocca l'acqua
         m+=.34*onda(p,vec2(.96,.28),7.,.9,0.)+.3*onda(p,vec2(-.6,.8),9.5,1.15,2.)+.24*onda(p,vec2(.3,-.95),14.,1.5,4.);
-        float sotto=smoothstep(.0,.16,q.y-luogo.y),lontano=smoothstep(.01,.12,giu);
-        vec3 f=texture(foto,q+vec2(m.x*.0068/luogo.z*2.,m.y*.0042)*sotto).rgb;
-        float luce=m.y*.75+m.x*.35;f=f*(1.+luce*.46*lontano)+vec3(.80,.90,.92)*max(luce,0.)*max(luce,0.)*.028*lontano;
+        m+=.34*onda(p,vec2(.35,-.94),1.3,.75,1.)+.34*onda(p,vec2(-.5,-.87),2.6,.95,3.);                                // onde lunghe, per l'acqua lontana
+        m+=(.3*onda(p,vec2(-.28,-.96),23.,1.9,5.)+.24*onda(p,vec2(.72,-.69),31.,2.3,.5))*smoothstep(.2,.42,giu);    // increspature fini, in primo piano
+        float sotto=smoothstep(.0,.16,q.y-luogo.y),lontano=smoothstep(.004,.06,giu);
+        vec3 f=texture(foto,q+vec2(m.x*.0052/luogo.z*2.,m.y*.0032)*sotto).rgb;
+        float luce=m.y*.75+m.x*.35;f=f*(1.+luce*.33*lontano)+vec3(.80,.90,.92)*luce*.0085*lontano+vec3(.80,.90,.92)*max(luce,0.)*max(luce,0.)*.012*lontano;
         float v=lontano*(1.-texture(sagoma,q).a);o=vec4(f*v,v);}`
     const pr = g.createProgram(); for (const [tipo, testo] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, F]]) { const s = g.createShader(tipo); g.shaderSource(s, testo); g.compileShader(s); g.attachShader(pr, s) } g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return; g.useProgram(pr)
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(pr, 'p'), 2, g.FLOAT, false, 0, 0)
