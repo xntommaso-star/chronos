@@ -19,3 +19,23 @@ body{background:var(--campo);transition:background-color .45s}
 @media(max-width:1250px){.gira.mouse{width:19ch;text-align:right;bottom:32px}}
 @media(min-width:900px){.scheda{padding:calc(var(--testa) + 20px) clamp(20px,1.8vw,32px) 24px}.scheda h1{font-size:clamp(22px,1.6vw,26px);margin-bottom:16px}fieldset{margin-bottom:17px}.scelte span{min-height:40px}.scelte i{width:19px;height:19px}.scelte.tre span{min-height:60px;font-size:13.5px}.riassunto{font-size:15px}.nota{font-size:13.5px}}
 @media(min-width:900px){.scheda{padding:calc(var(--testa) + 16px) 22px 20px}.scheda h1{font-size:clamp(21px,1.4vw,24px);margin-bottom:13px}fieldset{margin-bottom:14px}legend{margin-bottom:7px}.scelte span{min-height:36px;padding-inline:10px;gap:8px}.scelte i{width:17px;height:17px}.scelte.cinque span{padding:0}.scelte.tre span{min-height:54px;padding:7px 3px;font-size:13px}.riassunto{font-size:14px}.nota{font-size:13px}}
+
+/* ---------- tastiera e ingrandimento (js/comandi.js) ---------- */
+.zoom{position:absolute;right:28px;bottom:78px;display:grid;gap:1px}.zoom button{width:40px;height:40px;padding:0;border:0;background:rgba(238,241,236,.92);color:#1b1d1f;cursor:pointer;display:grid;place-items:center;transition:background-color .2s}.zoom button:hover{background:#fff}.zoom button:disabled{cursor:default;background:rgba(238,241,236,.55)}.zoom button:disabled i{opacity:.45}.zoom button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.zoom i{position:relative;width:13px;height:13px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat}.zoom .piu i{background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat}.senza3d .zoom{display:none}
+.quanto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gira.tastiera{display:none}
+.vetrina:focus-visible{outline:0}.vetrina:focus-visible:after{content:"";position:absolute;inset:calc(var(--testa) + 6px) 6px 6px;border:2px solid currentColor;pointer-events:none}
+.vetrina:focus-visible .gira.tastiera{display:block;position:absolute;right:28px;bottom:42px;font-size:14px;color:rgba(255,255,255,.85);pointer-events:none}
+@media(hover:hover) and (min-width:900px){.vetrina:focus-visible .gira.mouse{display:none}}@media(max-width:1250px){.vetrina:focus-visible .gira.tastiera{width:24ch;text-align:right;bottom:32px}.zoom{bottom:84px}}
+@media(max-width:899px){.zoom{right:14px;bottom:14px}.zoom button{width:44px;height:44px}.vetrina:focus-visible .gira.tastiera{right:auto;left:16px;bottom:16px;text-align:left;width:20ch}}
+.vetrina.vicina .gira.mouse,.vetrina.vicina .gira.tastiera{background:rgba(11,14,15,.78);color:#eef1ec;padding:5px 10px;margin-bottom:-5px}
+@media(max-width:899px){.vetrina:focus-visible .gira.tastiera{top:calc(var(--testa) + 16px);bottom:auto;width:auto;margin:0}}
+
+/* ---------- foglio da stampare: l'orologio a grandezza naturale ---------- */
+.foglio{display:none}
+@media print{@page{margin:14mm}html,body{background:#fff!important;color:#14181a}body>*:not(#contenuto),#contenuto>*:not(.foglio){display:none!important}#contenuto{padding:0;margin:0}
+.foglio{display:block;font-size:10.5pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}.foglio header{display:flex;justify-content:space-between;align-items:center;padding-bottom:5mm;border-bottom:.3mm solid #14181a}.foglio header svg{height:5mm;width:auto}.foglio header path{fill:#14181a}.foglio p{margin:0;max-width:none}
+.foglio .corpo{display:grid;grid-template-columns:72mm 1fr;gap:12mm;margin-top:9mm;break-inside:avoid}.foglio figure{margin:0;display:grid;justify-items:center}.foglio img{display:block;height:150mm;max-width:none}.foglio figcaption{display:grid;justify-items:center;gap:1mm;margin-top:5mm;font-size:8.5pt;color:#4a5153}.foglio figcaption i{width:10mm;height:1.6mm;border:.3mm solid #14181a;border-top:0;box-sizing:border-box}
+.foglio h2{font-size:21pt;line-height:1.1;margin:0 0 8mm}.foglio h3{font-size:10.5pt;font-weight:500;margin:0 0 1.5mm}.foglio dl{margin:0 0 8mm}.foglio dl div{display:grid;grid-template-columns:32mm 1fr;gap:4mm;padding:1.7mm 0;border-top:.2mm solid #b9bdbb}.foglio dt{color:#4a5153}.foglio dd{margin:0}.foglio .reale{font-size:8.5pt;color:#4a5153}
+.foglio footer{margin-top:10mm;padding-top:4mm;border-top:.3mm solid #14181a;font-size:8.5pt;color:#4a5153}.foglio .link{color:#14181a;overflow-wrap:anywhere;margin-bottom:1.5mm}}
+@media(min-width:900px){.scheda .tasti{gap:7px}.scheda .tasto{padding:0 14px}}

@@ -21,7 +21,7 @@
   }
   let attesa; const ridimensiona = () => { if (libero) { inquadra(); vivo.disegna() } const [w, h] = foto.map(posa)[su]; if (foto[su].classList.contains('su') && (foto[su].width !== w || foto[su].height !== h)) { clearTimeout(attesa); attesa = setTimeout(aggiorna, 250) } }
   // il pulsante riporta l'orologio nella posizione della foto, poi la foto prende il suo posto
-  torna.addEventListener('click', () => { if (!libero || palco.classList.contains('rientra')) return; palco.classList.add('rientra'); acqua.quiete(1); vivo.torna(() => { libero = false; palco.classList.add('posato'); palco.classList.remove('libero', 'rientra'); setTimeout(() => palco.classList.remove('posato'), 500) }) })
+  torna.addEventListener('click', () => { if (!libero || palco.classList.contains('rientra')) return; palco.classList.add('rientra'); acqua.quiete(1); mano.rientra(); vivo.torna(() => { libero = false; mano.azzera(); palco.classList.add('posato'); palco.classList.remove('libero', 'rientra'); setTimeout(() => palco.classList.remove('posato'), 500) }) })
 
   /* ---------- girarlo a mano, come nel configuratore: il modello 3D si carica solo quando serve ---------- */
   const script = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e) })
@@ -30,13 +30,15 @@
     let b; if (location.protocol !== 'file:') b = await prendi(nome); else { await script('js/foto/' + nome.replace('images/config/', '').replace('hd/', '').replaceAll('/', '-').replace('.webp', '.js')); b = new Blob([Uint8Array.from(atob(FOTO), c => c.charCodeAt(0))], { type: 'image/webp' }) }
     return createImageBitmap(b)
   }
-  const chiama = () => arriva ??= (async () => { await Promise.all([script(`js/orologio3d-${nome.replace('-', '')}.js`), script('js/orologio3d.js')]); const o = await orologio3d(tela, OROLOGIO); delete window.OROLOGIO; try { inquadra(o); o.foto(await pelle(file(foto[su].width)), 150 * 1560 / 3520); palco.classList.add('unito') } catch {} vivo = o })().catch(() => palco.classList.add('senza3d'))
-  const inquadra = (o = vivo) => { const W = palco.clientWidth, H = palco.clientHeight, m = misura(W, H); o.inquadra('fronte', W, H, m.x, m.y, m.u) }
+  const chiama = () => arriva ??= (async () => { await Promise.all([script(`js/orologio3d-${nome.replace('-', '')}.js`), window.orologio3d || script('js/orologio3d.js')]); const o = await orologio3d(tela, OROLOGIO); delete window.OROLOGIO; try { inquadra(o); o.foto(await pelle(file(foto[su].width)), 150 * 1560 / 3520); palco.classList.add('unito') } catch {} vivo = o })().catch(e => { if (e instanceof Event) arriva = undefined; else palco.classList.add('senza3d') })   // un file non arrivato: premendo di nuovo si riprova
+  const inquadra = (o = vivo) => { const W = palco.clientWidth, H = palco.clientHeight, m = mano.vista(misura(W, H)); o.inquadra('fronte', W, H, m.x, m.y, m.u) }
   const entra = () => { if (libero) return; inquadra(); vivo.azzera(); vivo.disegna(); libero = true; palco.classList.add('libero'); acqua.quiete(0) }
-  palco.addEventListener('pointerdown', e => { if (e.target.closest('#torna') || e.button === 1 || preso) return; if (e.pointerType === 'mouse') e.preventDefault(); preso = { id: e.pointerId, x: e.clientX, y: e.clientY, mosso: false }; palco.setPointerCapture(e.pointerId); palco.classList.add('preso'); chiama(); if (libero) vivo.ferma() })
+  // tastiera e ingrandimento: js/comandi.js
+  const mano = comandi({ palco, torna, vivo: () => vivo, chiama, entra, inquadra, misura, desta() { if (palco.classList.contains('rientra')) { palco.classList.remove('rientra'); acqua.quiete(0); mano.ferma(); vivo.ferma(); vivo.lascia(true) } } })
+  palco.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.button === 1 || preso) return; if (e.pointerType === 'mouse') e.preventDefault(); preso = { id: e.pointerId, x: e.clientX, y: e.clientY, mosso: false }; palco.setPointerCapture(e.pointerId); palco.classList.add('preso'); chiama(); if (libero) vivo.ferma() })
   palco.addEventListener('pointermove', e => {
-    if (!preso || e.pointerId !== preso.id || !vivo) return; const dx = e.clientX - preso.x, dy = e.clientY - preso.y; if (!preso.mosso && Math.hypot(dx, dy) < 4) return
-    if (!preso.mosso) { preso.mosso = true; entra(); acqua.quiete(0); palco.classList.remove('rientra'); vivo.ferma(); vivo.sposta(0, 0) } preso.x = e.clientX; preso.y = e.clientY; ultimo = e.timeStamp; vivo.sposta(dx, dy)
+    if (!preso || e.pointerId !== preso.id || !vivo) return; if (mano.due()) { preso.x = e.clientX; preso.y = e.clientY; return } const dx = e.clientX - preso.x, dy = e.clientY - preso.y; if (!preso.mosso && Math.hypot(dx, dy) < 4) return
+    if (!preso.mosso) { preso.mosso = true; entra(); acqua.quiete(0); palco.classList.remove('rientra'); mano.ferma(); vivo.ferma(); vivo.sposta(0, 0) } preso.x = e.clientX; preso.y = e.clientY; ultimo = e.timeStamp; vivo.sposta(dx, dy)
   })
   const lascia = e => { if (!preso || e.pointerId !== preso.id) return; if (libero) vivo.lascia(e.timeStamp - ultimo > 60); preso = null; palco.classList.remove('preso') }
   for (const n of ['pointerup', 'pointercancel']) palco.addEventListener(n, lascia)

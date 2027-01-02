@@ -16,3 +16,17 @@
 @media(max-width:899px){.apertura{height:auto;min-height:0;overflow:visible}.vetrina{position:relative;inset:auto;height:62svh;min-height:400px;overflow:hidden}.presenta{position:static;transform:none;width:auto;padding:24px var(--bordo) 40px;background:var(--acqua)}.presenta .guida{max-width:none}#torna{left:50%;transform:translateX(-50%);bottom:14px;white-space:nowrap}.vicino .grande{height:78vw}.coppia.girata>:first-child{order:0}}
 @media(hover:none),(max-width:899px){.gira.mouse{display:none}.gira.dito{display:block;font-size:15px}}
 
+
+/* ---------- tastiera e ingrandimento (js/comandi.js) ---------- */
+.zoom{position:absolute;right:var(--bordo);bottom:78px;display:grid;gap:1px}.zoom button{width:40px;height:40px;padding:0;border:0;background:rgba(238,241,236,.92);color:#1b1d1f;cursor:pointer;display:grid;place-items:center;transition:background-color .2s}.zoom button:hover{background:#fff}.zoom button:disabled{cursor:default;background:rgba(238,241,236,.55)}.zoom button:disabled i{opacity:.45}.zoom button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.zoom i{position:relative;width:13px;height:13px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat}.zoom .piu i{background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat}.senza3d .zoom{display:none}
+.quanto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gira.tastiera{display:none}
+.vetrina:focus-visible{outline:0}.vetrina:focus-visible:after{content:"";position:absolute;inset:calc(var(--testa) + 6px) 6px 6px;border:2px solid currentColor;pointer-events:none}
+.vetrina:focus-visible .gira.tastiera{display:block;position:absolute;right:var(--bordo);bottom:42px;font-size:14px;color:var(--velo);pointer-events:none}
+@media(hover:hover) and (min-width:900px){.vetrina:focus-visible .gira.mouse{display:none}}@media(max-width:1250px){.vetrina:focus-visible .gira.tastiera{width:24ch;text-align:right;bottom:32px}.zoom{bottom:84px}}
+@media(max-width:899px){.zoom{right:14px;bottom:14px}.zoom button{width:44px;height:44px}.vetrina:focus-visible .gira.tastiera{right:auto;left:16px;bottom:16px;text-align:left;width:20ch}}
+/* da vicino l'orologio occupa il campo: il testo si fa da parte finché non si torna indietro */
+@media(min-width:900px){.presenta{transition:opacity .25s,visibility .25s}.vetrina.vicina:not(.rientra)~.presenta{opacity:0;visibility:hidden}}
+.vetrina.vicina .gira.mouse,.vetrina.vicina .gira.tastiera{background:rgba(11,14,15,.78);color:#eef1ec;padding:5px 10px;margin-bottom:-5px}
+@media(max-width:899px){.vetrina:focus-visible .gira.tastiera{top:calc(var(--testa) + 16px);bottom:auto;width:auto;margin:0}}
+.giorno .vetrina:focus-visible:after{border-color:var(--ink)}

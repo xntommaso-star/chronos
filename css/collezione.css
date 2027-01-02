@@ -4,3 +4,19 @@
 .confronto .nota{font-size:14px;color:var(--grigio);margin-top:21px}
 @media(max-width:899px){.titolo .dentro{grid-template-columns:1fr}}
 @media(max-width:700px){.confronto table,.confronto tbody,.confronto tr,.confronto td,.confronto tbody th{display:block;min-width:0}.confronto thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.confronto tr{border-top:1px solid var(--linea);padding:14px 0}.confronto td,.confronto tbody th{border:0;padding:2px 0}.confronto tbody th{font-size:18.5px}.confronto td{display:grid;grid-template-columns:96px 1fr}.confronto td:before{content:attr(data-c);color:var(--grigio)}}
+
+/* ---------- due orologi alla stessa scala (js/confronto.js). Ogni riquadro è largo 66,5 mm ---------- */
+.pari{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px clamp(28px,3.4vw,52px);margin-bottom:clamp(40px,4.5vw,68px)}.testo-pari{grid-column:1/-1}.testo-pari p{margin-top:8px;color:var(--grigio)}
+.lati{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-content:start}.lati figure{margin:0;background:var(--c);color:#fff;transition:background-color .35s;overflow:hidden}.lati figure.chiaro{color:var(--ink)}
+.lati label{display:block;padding:12px}.lati label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lati select{width:100%;min-height:44px;padding:0 10px;border:0;border-radius:0;background:#fff;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}html:not(.js) .lati label{visibility:hidden}
+.foto-pari{aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center}.foto-pari img{width:100%;height:auto;max-width:none}
+.taglio{padding:16px 0 18px;text-align:center;font-size:14px}.taglio i{display:block;margin:0 auto 10px;width:calc(var(--l)/66.5*100%);aspect-ratio:var(--l)/var(--s);background:currentColor;border-radius:50%/42%;transition:width .35s}
+.righello{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--grigio)}.righello i{width:calc((100% - 2px)/2/66.5*10);height:8px;border:solid currentColor;border-width:0 1px 1px}
+.fatti-pari .esito{font-size:19px;line-height:1.3;color:var(--ink);margin-bottom:16px;min-height:2.6em}.confronto .fatti-pari table{display:table;min-width:0;width:100%}.confronto .fatti-pari th,.confronto .fatti-pari td{padding:9px 14px 9px 0;width:38%;white-space:normal;font-weight:400}.confronto .fatti-pari tbody th{width:24%;color:var(--grigio);font-size:inherit}.confronto .fatti-pari thead th{font-weight:500;color:var(--ink)}.fatti-pari .uguale td{color:var(--grigio)}
+@media(max-width:899px){.pari{grid-template-columns:minmax(0,1fr)}.fatti-pari .esito{min-height:0}}
+@media(max-width:700px){.confronto .fatti-pari tbody{display:table-row-group}.confronto .fatti-pari thead{position:static;clip-path:none;width:auto;height:auto}.confronto .fatti-pari tr{display:table-row}.confronto .fatti-pari th,.confronto .fatti-pari td{display:table-cell;border-top:1px solid var(--linea);font-size:15px}.confronto .fatti-pari thead th,.confronto .fatti-pari thead td{border:0}.confronto .fatti-pari td:before{content:none}.lati label{padding:6px}.lati select{font-size:16px;padding:0 4px}}
+.confronto .fatti-pari table{table-layout:fixed}.confronto .fatti-pari thead :is(th,td){border:0}
+.confronto .pari{margin-bottom:0}
+
+/* senza JavaScript: al posto della corrente, i cinque orologi in fila */
+html:not(.js) .insieme{height:auto}html:not(.js) .insieme .fermo-qui{position:static;height:auto;overflow:visible;padding-top:var(--testa)}html:not(.js) .insieme :is(canvas,.uno,.nomi,.scendi){display:none}html:not(.js) .insieme .tappa.apre{position:static;gap:16px;padding:clamp(16px,4vh,42px) var(--bordo) clamp(24px,4vh,42px)}
